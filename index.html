@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061014">
 <meta name="description" content="凌晨两点十三分，白礁海岸电台收到一段来自七分钟后的求救信号。调准频率，听清海上的敲击。原创互动恐怖短篇，含突脸惊吓。">
@@ -10,9 +11,11 @@
 <link rel="preload" href="sea.webp" as="image">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="watch.css">
+<script src="watch.js" defer></script>
 <script src="sea.js" defer></script>
 <script src="sound.js" defer></script>
-<script src="radio.js" defer></script>
+<script src="radio.js?v=2" defer></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

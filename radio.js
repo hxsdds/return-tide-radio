@@ -66,7 +66,7 @@ function present(phase,label,title,lines,extra=''){
  $('mark').style.display=phase==='tuning'&&(target===916||hints)?'block':'none';
  eventBox.innerHTML='<div class="kicker"><b></b>'+label+'</div><h2>'+title+'</h2><p id="text">'+lines+'</p>'+extra+'<div class="row actions" id="actions"></div>';
  eventBox.hidden=false;
- eventBox.getAnimations().forEach(a=>{a.cancel();a.play()});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)eventBox.animate([{opacity:.5,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:340,easing:'ease-out'});
 }
 function caption(i){
  $('text').textContent=phrases[i];sound.speech(i);
@@ -219,7 +219,7 @@ function record(){
  $('tap').onpointerdown=e=>{if(e.button===0){e.preventDefault();tap()}};
  $('tap').onclick=e=>{if(e.detail===0)tap()};
 }
-let timeoutTap;
+// Capture the user's own intervals against the pausable score clock.
 function tap(){
  if(state!=='record'||suspended||taps.length>=9||$('tap').disabled)return;
  const now=time();
@@ -278,7 +278,7 @@ function approach(){
  later(3490,()=>{world.classList.remove('silent');world.classList.add('jump');sound.scare()});
  later(4830,()=>{
   world.classList.remove('jump');sound.quiet(false);sound.intensity=.69;signal=.54;
-  $('log').disabled=false;historyLines.push(phrases[4]);mode('发信','02:20');choices();
+  $('log').disabled=false;historyLines.push(phrases[4]);mode('交班','02:20');handover();
  });
 }
 function choices(){
@@ -303,6 +303,7 @@ function ending(i){
   sound.found();mode('来电','02:13');
   present('again','91.6 MHz　/　02:13','电台又响了',i===0?phrases[5]:i===1?phrases[9]:phrases[8]);
   freq=916;range.value=freq;$('freq').textContent='91.6';track.style.setProperty('--pos','18%');dial.style.setProperty('--angle','-92.8deg');
+  dial.setAttribute('aria-valuenow','91.6');range.setAttribute('aria-valuetext','91.6 MHz');
   sound.intensity=i===2?0:1;
   if(i===2)sound.finish();
   caption(i===0?5:i===1?9:8);
