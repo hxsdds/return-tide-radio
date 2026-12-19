@@ -6,15 +6,20 @@
 .monitor img,.monitor canvas{width:100%;height:100%;object-fit:cover;position:absolute;filter:grayscale(1) sepia(.36) hue-rotate(110deg) brightness(.93) contrast(1.16)}
 .monitor:after{position:absolute;content:'';inset:0;background:repeating-linear-gradient(transparent 0 2px,#00100e55 2px 3px),radial-gradient(ellipse,transparent 54%,#000b);pointer-events:none}
 .monitor time{position:absolute;z-index:1;top:8%;left:5%;font:14px var(--mono);letter-spacing:.15em;text-shadow:0 1px 4px black;color:#c9fff3}
-.monitor .shade-man{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 7% 15% at 74% 35%,#000 76%,transparent 100%),radial-gradient(ellipse 5% 26% at 74% 46%,#000 56%,transparent 100%),radial-gradient(ellipse 16% 38% at 75% 76%,#000 60%,transparent 99%),radial-gradient(ellipse 17% 44% at 75% 102%,#000 70%,transparent);filter:blur(5px);transform-origin:78% 86%;transition:opacity 1.2s,transform 4s}
-.monitor.awake .shade-man{opacity:.94;transform:scale(1.28) translateX(-3%)}
-.monitor.awake img{filter:grayscale(1) sepia(.24) hue-rotate(110deg) brightness(1.35) contrast(.94)}
-.monitor img+.shade-man{transform-origin:74% 76%;transform:translateX(-42%) scale(.83)}
-.monitor.awake img+.shade-man{transform:translateX(-42%) scale(1.18);filter:blur(2.5px)}
-.monitor.awake:before{content:"";position:absolute;left:29.1%;top:28.5%;background:#eafeff;width:2px;height:2px;border-radius:50%;box-shadow:0 0 6px #c7ffff,1.25vw 2px 1px #eafeff,1.25vw 2px 5px #d8ffff;z-index:1;animation:appear .8s both}
-.monitor.awake:has(canvas):before{left:67%;top:19%}
-@media(max-width:730px){.monitor.awake:before{box-shadow:0 0 6px #c7ffff,11px 2px 1px #eafeff,11px 2px 5px #d8ffff}}
-.monitor .shade-man:after{position:absolute;content:'';width:4px;height:4px;border-radius:50%;background:white;left:71%;top:33%;box-shadow:17px 2px 1px #fff}
+.monitor{aspect-ratio:16/9}
+.monitor img,.monitor canvas{inset:0;filter:grayscale(.8) sepia(.22) hue-rotate(103deg) brightness(1.06) contrast(.97)}
+.monitor #glass{filter:grayscale(.58) sepia(.13) hue-rotate(78deg) brightness(1.2)}
+.monitor #mirror{filter:grayscale(.89) sepia(.23) hue-rotate(112deg) brightness(.81) contrast(.94)}
+.monitor:after{background:repeating-linear-gradient(transparent 0 2px,#00100e45 2px 3px),radial-gradient(ellipse,transparent 48%,#000b),linear-gradient(110deg,#97dbec08,#09273022)}
+.monitor.awake:after{animation:sweep 4s both}
+@keyframes sweep{0%,100%{opacity:1}42%{opacity:.45}}
+.logfoot{border-bottom:0;border-top:1px solid var(--line);padding:16px 0 0;gap:10px}
+#forget{color:#b6c7c6;font-size:14px}
+#forget.complete,#confirmErase{color:#ff9685;border:1px solid #e3705e8c;background:#ff766516;padding:0 12px}
+#forget:hover,#confirmErase:hover{color:#ffdcd4;background:#9d3b3055}
+#erase{box-shadow:0 20px 100px #000}
+#erase .row{justify-content:flex-end}
+#log:disabled{opacity:.55}
 .watching #events p,.watching #events h2{margin:10px 0 16px;min-height:0}
 .watching #events h2{font-size:clamp(25px,4vh,42px)}
 .watching #events .row{margin-top:16px}

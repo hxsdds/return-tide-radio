@@ -151,6 +151,12 @@ const soundtrack = (() => {
   }
   return {
     start,mute,prepare,stop,speech,signal,knock,
+    reset(){
+      running=false;clearTimeout(timer);stop();
+      if(ctx)ctx.close().catch(()=>{});
+      ctx=master=bed=radio=hiss=wind=choral=lfo=noise=journalBus=tone=null;
+      intensity=focus=0;reading=away=false;
+    },
     set intensity(x){intensity=x},
     tick(){note(1410,1050,.046,.048,0,0,.003,'triangle')},
     press(){breath(2390,630,.19,.2,0);note(265,105,.17,.18,0,0,.004,'triangle')},

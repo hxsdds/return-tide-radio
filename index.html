@@ -11,11 +11,12 @@
 <link rel="preload" href="sea.webp" as="image">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="play.css">
-<link rel="stylesheet" href="watch.css">
-<script src="watch.js" defer></script>
+<link rel="stylesheet" href="watch.css?v=4">
+<script src="projection.js" defer></script>
+<script src="watch.js?v=4" defer></script>
 <script src="sea.js" defer></script>
-<script src="sound.js?v=3" defer></script>
-<script src="radio.js?v=3" defer></script>
+<script src="sound.js?v=4" defer></script>
+<script src="radio.js?v=4" defer></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -76,7 +77,12 @@
 <dialog id="journal" aria-labelledby="logTitle">
  <div class="logtop"><h2 id="logTitle">航海日志</h2><button aria-label="关闭日志" id="close">×</button></div>
  <article></article>
- <button class="minor" id="back">返回电台</button>
+ <div class="logtop logfoot"><button class="minor" id="back">返回电台</button><button id="forget" class="plain">抹去记忆</button></div>
+</dialog>
+<dialog id="erase" aria-labelledby="eraseTitle" aria-describedby="eraseBody">
+ <div class="logtop"><h2 id="eraseTitle">抹去记忆？</h2></div>
+ <article id="eraseBody">这会结束本局，清除《回潮》的已收录结局、上次选择和隐藏剧情进度，回到初次值班。操作无法撤销。声音和摄像头偏好保持不变。</article>
+ <div class="row"><button class="minor" id="keep" autofocus>取消</button><button id="confirmErase" class="minor">确认抹去</button></div>
 </dialog>
 <noscript>请启用 JavaScript 以收听白礁电台。</noscript>
 </body></html>

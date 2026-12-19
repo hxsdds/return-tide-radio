@@ -75,6 +75,8 @@ function caption(i){
 }
 function mode(str,clock){$('status').textContent=str;if(clock)$('clock').textContent=clock}
 function logged(){
+ if(stream||pendingCamera)hideCamera();
+ $('forget').classList.toggle('complete',collected.length===3);
  const prev=previous>=0?'上一次，你'+endings[previous][2]+'。':'值夜员签名栏里，已经有了你的笔迹。';
  const rule='船铃分两组报频。起点是 100 MHz，第一组报个位，第二组报小数第一位。';
  const reply='遇到模仿人声的信号，不要开口。把自己的节拍用船灯送回去。';
@@ -82,12 +84,35 @@ function logged(){
  (previous>=0?'<div><strong>背页的铅笔字</strong><br>'+reply+'</div>':'')+
  (historyLines.length?'<h3>监听抄录</h3>'+historyLines.map(l=>'<div>'+l+'</div>').join(''):'')+
  '<h3>已收录结局　'+collected.length+' / 3</h3>'+endings.map((v,i)=>'<div>0'+(i+1)+'　'+(collected.includes(i)?v[0]:'未收录')+'</div>').join('');
- journal.showModal();pause();
+ journal.showModal();journal.scrollTop=0;pause();
 }
 $('log').onclick=logged;
+$('forget').onclick=()=>$('erase').showModal();
+$('keep').onclick=()=>$('erase').close();
+$('confirmErase').onclick=()=>{
+ try{
+  localStorage.removeItem(storage);
+ }catch{
+  if(collected.length){$('eraseBody').textContent='暂时无法访问本机存档。进度已保留，请取消后重试。';return}
+ }
+ resetTimers();releaseCamera();sound.reset();
+ collected=[];previous=picked=-1;
+ loopUnlocked=near=started=hints=dragging=false;
+ historyLines=[];taps=[];returned=[];expected=[];bellJobs=[];
+ origin=dwell=null;distance=attempt=signal=0;target=916;lastTick=-100;
+ world.className='';state='intro';mode('待机','02:13');
+ eventBox.hidden=true;eventBox.replaceChildren();$('intro').hidden=false;
+ $('log').classList.remove('active');$('log').disabled=false;
+ $('receiver').classList.remove('locked');$('mark').style.display='none';
+ range.disabled=$('minus').disabled=$('plus').disabled=false;
+ dial.tabIndex=0;dial.setAttribute('aria-disabled','false');tuneTo(964,false);
+ journal.querySelector('article').replaceChildren();
+ $('erase').close();journal.close('erased');$('start').focus({preventScroll:true});window.scrollTo(0,0);
+};
 $('back').onclick=$('close').onclick=()=>journal.close();
 journal.addEventListener('click',e=>{if(e.target===journal&&e.clientX<journal.getBoundingClientRect().left||e.target===journal&&e.clientX>journal.getBoundingClientRect().right)journal.close()});
 journal.addEventListener('close',()=>{
+ if(journal.returnValue==='erased'){journal.returnValue='';pause();return}
  near=true;world.classList.add('near');
  if(previous>=0)loopUnlocked=true;
  pause();
@@ -96,6 +121,7 @@ journal.addEventListener('close',()=>{
 });
 $('sound').onclick=()=>{
  muted=!muted;sound.mute(muted);
+ try{sessionStorage.setItem(storage+'-mute',muted?'1':'0')}catch{}
  $('sound').innerHTML=icon(muted?'mute':'volume')+'<span>'+(muted?'已静音':'声音开')+'</span>';
  $('sound').setAttribute('aria-pressed',String(!muted));
 };
@@ -331,6 +357,7 @@ function begin(){
  historyLines=[];sound.start();sound.press();sound.quiet(false);sound.intensity=.18;tuner(916);
 }
 $('start').onclick=begin;
+try{if(sessionStorage.getItem(storage+'-mute')==='1')$('sound').click()}catch{}
 tuneTo(964,false);
 window.radioLevel=()=>({signal,active:state!=='intro',flash:world.classList.contains('reply')});
 
