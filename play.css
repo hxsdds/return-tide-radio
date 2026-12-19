@@ -1,0 +1,29 @@
+.near .seascape:before{content:'';position:absolute;inset:0;background:url(sea.webp) center/cover;mask-image:radial-gradient(ellipse 19% 37% at 71% 68%,black 70%,transparent 100%);transform-origin:70.74% 68%;transform:scale(1.35)}
+.near .beacon{top:37.82%}
+.answering .beacon{animation:none;opacity:.17}
+.answering.reply .beacon{opacity:1;filter:brightness(1.4);width:17%}
+#tap{width:min(290px,80vw);font-size:17px;gap:18px;touch-action:none;user-select:none;-webkit-user-select:none}
+#tap:active,.reply #listener{background:#ff725d;color:#0c1516}
+#listener{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:185px;height:47px;background:#13292e;border:1px solid var(--line);font:16px var(--mono);letter-spacing:.15em}
+.rhythm{display:flex;gap:8px;align-items:center;min-height:38px;margin:6px 0 12px}
+.rhythm span{display:inline-block;height:3px;width:18px;background:#52707687}
+.rhythm .beat{background:#ff674c;height:24px;box-shadow:0 0 9px #ff352d61}
+.rhythm .faint{height:10px;background:#c8eae7}
+#events .sub{display:block;color:#abc7c7;font-size:14px;line-height:1.7;letter-spacing:.04em;margin-top:12px}
+#events .tiny{color:#b8d4d6;font:14px/1.6 var(--mono);letter-spacing:.08em}
+#events .wait{cursor:default}
+#meter{margin:10px 0 15px}
+#hint{font-size:14px;min-height:23px;margin:7px 0 0;color:#ff997f}
+.ending .scene,.ending header,.ending #receiver{opacity:.1}
+.ending #story{max-width:none;justify-content:center;text-align:center;margin:0}
+.ending .kicker,.ending .row{justify-content:center}
+.ending #events{translate:0 8vh}
+.end .seascape{filter:brightness(.68)}
+.end.light .seascape{filter:saturate(.42) brightness(1.5)}
+.ending #events .sub{letter-spacing:.45em;animation:credit 4.1s both}
+@keyframes credit{from{opacity:0;translate:0 12px}40%,78%{opacity:.9}to{opacity:0}}
+.ending header{visibility:hidden}
+.signal #needle{background:#f7644c;box-shadow:0 0 12px #ef3520}
+#log.active{color:#ff9987}
+@media(max-width:730px){#events .sub{font-size:13px}.ending #story{align-items:center}.rhythm{margin:3px 0 6px;min-height:29px}#events p{min-height:0}#events h2{font-size:clamp(25px,7vw,33px)}#events #tap{height:46px}.playing #story{padding-bottom:24px}.playing .seascape{top:0}.near.playing .seascape{left:71%}.near.playing .beacon{top:37.82%}}
+

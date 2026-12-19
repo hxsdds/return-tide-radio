@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061014">
+<meta name="description" content="凌晨两点十三分，白礁海岸电台收到一段来自七分钟后的求救信号。调准频率，听清海上的敲击。原创互动恐怖短篇，含突脸惊吓。">
+<title>回潮 · 白礁海岸电台</title>
+<link rel="icon" href="tower.svg">
+<link rel="preload" href="sea.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="play.css">
+<script src="sea.js" defer></script>
+<script src="sound.js" defer></script>
+<script src="radio.js" defer></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M5 3h15v18H5zM8 3v18m4-13h5m-5 4h4M3 7h3m-3 5h3m-3 5h3"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" stroke-width="2"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><path d="M12 3 1.7 21h20.6ZM12 9v5m0 2v2"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="redo" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.5 6M4 4v7h7"/></symbol>
+</defs></svg>
+<main id="world">
+<div class="scene" aria-hidden="true">
+ <div class="seascape"><div class="mist"></div><div class="beacon"></div><canvas id="weather"></canvas></div>
+ <div class="shade"></div>
+</div>
+<header>
+ <div class="station"><img src="tower.svg" alt=""><div>白礁海岸电台<small>BAIJIAO RADIO</small></div></div>
+ <nav>
+ <button id="sound" aria-pressed="true"><svg><use href="#volume"/></svg><span>声音开</span></button>
+ <button id="log"><svg><use href="#book"/></svg><span>航海日志</span></button>
+ <button id="screen" aria-label="切换全屏" title="切换全屏"><svg><use href="#full"/></svg></button>
+ </nav>
+</header>
+<section id="story">
+ <div id="intro">
+ <div class="eyebrow"><b></b>海上异闻 <i></i> 互动恐怖短篇</div>
+ <h1><img src="title.svg" alt="回潮"></h1>
+ <div class="roman">RETURN TIDE</div>
+ <p>凌晨 02:13，电台收到了一段求救信号。<br>发信人是七分钟后的你。</p>
+ <button class="primary" id="start"><svg><use href="#play"/></svg>开始监听<svg><use href="#arr"/></svg></button>
+ <div class="notice"><svg><use href="#warn"/></svg>含突脸惊吓 · 建议低音量体验</div>
+ </div>
+ <div id="events" hidden aria-live="polite"></div>
+</section>
+<div id="receiver">
+ <div class="readout">
+  <div class="mode"><b></b><span id="status">待机</span><i></i><span id="clock">02:13</span></div>
+  <div class="frequency"><span id="freq">96.4</span><em>MHz</em></div>
+ </div>
+ <div id="scale">
+  <canvas id="wave"></canvas>
+  <div id="ticks"></div><div id="mark"></div><div id="needle"></div>
+  <input type="range" min="880" max="1080" step="1" value="964" id="tune" aria-label="调节电台频率">
+ </div>
+ <div class="controls">
+  <button id="minus" aria-label="降低频率">−</button>
+  <div class="housing">
+   <div id="dial" role="slider" tabindex="0" aria-label="调谐旋钮" aria-valuemin="88" aria-valuemax="108" aria-valuenow="96.4"><div></div></div>
+  </div>
+  <button id="plus" aria-label="升高频率">+</button>
+ </div>
+</div>
+<div class="shock" aria-hidden="true"><img src="echo.webp" alt=""></div>
+</main>
+<dialog id="journal" aria-labelledby="logTitle">
+ <div class="logtop"><h2 id="logTitle">航海日志</h2><button aria-label="关闭日志" id="close">×</button></div>
+ <article></article>
+ <button class="minor" id="back">返回电台</button>
+</dialog>
+<noscript>请启用 JavaScript 以收听白礁电台。</noscript>
+</body></html>
