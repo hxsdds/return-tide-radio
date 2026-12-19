@@ -38,6 +38,7 @@ function later(ms,run){const job={at:time()+ms,run};jobs.add(job);arm(job);retur
 function cancel(job){if(job){clearTimeout(job.id);jobs.delete(job)}}
 function resetTimers(){for(const job of jobs)cancel(job)}
 function pause(){
+ sound.view(document.hidden,journal.open);
  const value=journal.open||document.hidden;
  if(suspended===value)return;
  suspended=value;
@@ -46,7 +47,7 @@ function pause(){
  }else{
   pausedTime+=performance.now()-pauseAt;for(const j of jobs)arm(j);
  }
- sound.suspend(value);
+
 }
 document.addEventListener('visibilitychange',pause);
 function action(label,handler,style='minor',id=''){

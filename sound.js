@@ -2,6 +2,29 @@
 const soundtrack = (() => {
   let ctx, master, bed, radio, hiss, wind, choral, lfo, impulse, noise, running = false, enabled = true;
   let clip, timer, intensity=0, focus=0;
+  let journalBus, tone, reading=false, away=false, voiceFade=0, voiceLevel=.55;
+  function mixJournal(){
+    if(!ctx||!journalBus)return;
+    // Keep the oscillators and the sea loop on their own continuous clock.
+    volume(journalBus,reading?.62:1,reading?.15:.22);
+    tone.frequency.setTargetAtTime(reading?1050:Math.min(18500,ctx.sampleRate*.45),ctx.currentTime,reading?.13:.23);
+  }
+  function fadeVoice(){
+    cancelAnimationFrame(voiceFade);
+    if(!clip||clip.ended)return;
+    const voice=clip, from=voice.volume, to=reading?0:voiceLevel;
+    if(away){voice.pause();return}
+    if(!reading&&voice.paused)voice.play().catch(()=>{});
+    const start=performance.now();
+    const step=now=>{
+      if(clip!==voice)return;
+      const k=Math.min(1,Math.max(0,(now-start)/140));
+      voice.volume=from+(to-from)*k;
+      if(k<1)voiceFade=requestAnimationFrame(step);
+      else if(reading)voice.pause();
+    };
+    voiceFade=requestAnimationFrame(step);
+  }
   const samples=new Map();
   function volume(input,v,time=.08){
     if(!input)return;
@@ -74,7 +97,9 @@ const soundtrack = (() => {
       ctx=new (window.AudioContext||window.webkitAudioContext)();
       const limit=ctx.createDynamicsCompressor();limit.threshold.value=-17;limit.ratio.value=8;limit.attack.value=.004;limit.release.value=.22;limit.connect(ctx.destination);
       master=gain(limit,0);volume(master,.56,.17);
-      bed=gain(master,.75);radio=gain(bed,.9);choral=gain(bed,.3);
+      tone=filtered(master,'lowpass',Math.min(18500,ctx.sampleRate*.45),.32);
+      journalBus=gain(tone,1);mixJournal();
+      bed=gain(journalBus,.75);radio=gain(bed,.9);choral=gain(bed,.3);
       noise=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate);
       const samples=noise.getChannelData(0);
       for(let k=0;k<samples.length;k++)samples[k]=Math.random()*2-1;
@@ -104,11 +129,12 @@ const soundtrack = (() => {
     return samples.get(i);
   }
   function stop(){
+    cancelAnimationFrame(voiceFade);
     if(clip){clip.pause();clip.currentTime=0;clip=null}
   }
   function speech(i){
     stop();clip=prepare(i);clip.muted=!enabled;
-    clip.volume=i===4?.42:.55;
+    voiceLevel=i===4?.42:.55;clip.volume=voiceLevel;
     clip.play().catch(()=>{});
   }
   function signal(strength){
@@ -141,10 +167,15 @@ const soundtrack = (() => {
     },
     light(n){note([440,554,660][n], [440,554,660][n],.37,.14,(n-1)*.6);note(880,871,.21,.04)},
     finish(){for(const [j,f] of [196,293.66,369.99,440].entries())note(f,f*.992,4,.093,(j-1)*.3,j*.53,.43)},
-    suspend(hidden){
-      if(!ctx)return;
-      if(hidden){ctx.suspend().catch(()=>{});if(clip)clip.pause()}
-      else{ctx.resume().catch(()=>{});if(clip&&!clip.ended)clip.play().catch(()=>{})}
+    view(hidden,open){
+      if(away===hidden&&reading===open)return;
+      const visibilityChanged=away!==hidden;
+      away=hidden;reading=open;
+      if(ctx&&visibilityChanged){
+        if(hidden)ctx.suspend().catch(()=>{});
+        else ctx.resume().catch(()=>{});
+      }
+      mixJournal();fadeVoice();
     }
   }
 })();
